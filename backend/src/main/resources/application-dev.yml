@@ -1,0 +1,18 @@
+# 本地开发 Profile：H2 内存库（MODE=MySQL），无需 Docker/MySQL。
+# 运行仍需提供 AUTH_JWT_SECRET（>=32 字节），见根 README。
+spring:
+  datasource:
+    url: jdbc:h2:mem:admin;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+app:
+  bootstrap-admin-username: ${APP_BOOTSTRAP_ADMIN_USERNAME:admin}
+  # dev 未设置时由种子器回退到 Admin@123456（仅开发用途，见 README 显著标注）
+  bootstrap-admin-password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}

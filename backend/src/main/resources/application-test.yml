@@ -1,0 +1,28 @@
+# 测试 Profile：H2 内存库（MODE=MySQL）+ Flyway 同一迁移脚本。
+spring:
+  datasource:
+    url: jdbc:h2:mem:admintest;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+
+auth:
+  # 测试专用密钥（仅测试资源，非生产密钥）。64 字节，满足 >=32 字节校验。
+  jwt-secret: "test-only-secret-0123456789abcdef0123456789abcdef0123456789abcdef"
+  jwt-ttl-seconds: 7200
+  max-failures: 5
+  lock-minutes: 15
+  bcrypt-cost: 10
+
+app:
+  cors-allowed-origins: http://localhost:5173
+  trust-forwarded-headers: false
+  bootstrap-admin-username: admin
+  bootstrap-admin-password: Admin@123456
+  login-log-retention-days: 90
